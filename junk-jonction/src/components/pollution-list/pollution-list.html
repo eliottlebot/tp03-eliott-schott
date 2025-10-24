@@ -1,0 +1,42 @@
+<div class="w-full flex justify-end gap-4 mb-4">
+  <button
+    class="rounded-full bg-slate-50 hover:bg-slate-100 border-1 border-slate-200 p-2"
+    (click)="sortByDate()"
+  >
+    Trier par date décroissante
+  </button>
+  <button
+    class="rounded-full bg-slate-50 hover:bg-slate-100 border-1 border-slate-200 p-2"
+    (click)="resetSorting()"
+  >
+    Reinitialiser le tri
+  </button>
+</div>
+
+@if (pollutionList$ | async; as pollutionList) { @for (pollution of pollutionList; track $index) {
+<div class="border p-4 rounded mb-4 w-full max-w-md">
+  <h3 class="text-lg font-semibold mb-2">Type: {{ pollution.pollutionType }}</h3>
+  <p class="mb-1">
+    <strong>Location:</strong> {{ pollution.latitude }} : {{ pollution.longitude }}
+  </p>
+  <p class="mb-1"><strong>Description:</strong> {{ pollution.description }}</p>
+  <p class="mb-1"><strong>Date Reported:</strong> {{ pollution.date | date : 'medium' }}</p>
+  <div class="w-full flex justify-between">
+    <button
+      (click)="deletePollution(pollution.pollutionTitle)"
+      class="mt-2 flex items-center px-3 py-1 bg-red-100 rounded hover:bg-red-200"
+    >
+      <lucide-icon [img]="Trash" class="w-8 h-8 text-red-600"></lucide-icon>
+    </button>
+    <button
+      (click)="showDetails(pollution.pollutionTitle)"
+      class="mt-2 flex items-center px-3 py-1 bg-green-100 rounded hover:bg-green-200"
+    >
+      <lucide-icon [img]="Info" class="w-8 h-8 text-green-600 pr-2"></lucide-icon>
+      Show details
+    </button>
+  </div>
+</div>
+} } @else {
+<p>Chargement de la liste</p>
+}

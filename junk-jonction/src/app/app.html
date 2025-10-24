@@ -1,0 +1,21 @@
+<div class="flex flex-col gap-8 flex-1 items-center w-full min-h-screen">
+  <div class="w-full h-full">
+    <div class="flex flex-col h-full">
+      <div class="w-full flex justify-center">
+        <button
+          (click)="togglePollutionList()"
+          class="bg-blue-500 text-white px-4 py-2 rounded mb-4 w-1/5"
+        >
+          {{ showPollutionList ? 'Cacher' : 'Afficher' }} les pollutions déclarées
+        </button>
+      </div>
+      <div class="flex-1 min-h-0 flex flex-col">
+        @if(!showPollutionList) {
+        <app-declare-pollution class="h-full"></app-declare-pollution>
+        } @else {
+        <app-pollution-list class="h-full"></app-pollution-list>
+        }
+      </div>
+    </div>
+  </div>
+</div>
